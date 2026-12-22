@@ -22,7 +22,7 @@ func NewKeyValueStore() *KeyValueStore {
 func (kv *KeyValueStore) SET(key, value string, expiration time.Time) {
 	kv.mu.Lock()
 	defer kv.mu.Unlock()
-	kv.data[key] = Data{Value: value, Expiration: expiration}
+	kv.data[key] = Data{Type: "string", Value: value, Expiration: expiration}
 }
 
 func (kv *KeyValueStore) GET(key string) (string, bool) {

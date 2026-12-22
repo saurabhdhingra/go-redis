@@ -30,8 +30,6 @@ func (r *Resp) Read() (Value, error) {
 		return Value{}, err
 	}
 
-	fmt.Printf("Received first byte: %q (%d)\n", _type, _type)
-
 	switch _type {
 	case '+': // Simple Strings
 		s, err := r.readLine()

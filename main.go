@@ -6,14 +6,11 @@ import (
 	"net"
 	"os"
 
-	// "github.com/codecrafters-io/redis-starter-go/app/resp" // Our custom RESP package
-	"github.com/saurabhdhingra/go-redis/server" // Our server package
-	"github.com/saurabhdhingra/go-redis/store"  // Our key-value store package
+	"github.com/saurabhdhingra/go-redis/server" // our server package
+	"github.com/saurabhdhingra/go-redis/store"  // our key-value store package
 )
 
 func main() {
-	fmt.Println("Logs from your program will appear here!")
-
 	// Parse flags
 	port := flag.String("port", "6379", "Port to listen on")
 	replicaof := flag.String("replicaof", "", "host:port of master (if this is a replica)")
@@ -34,6 +31,8 @@ func main() {
 		fmt.Printf("Failed to bind to port %s\n", *port)
 		os.Exit(1)
 	}
+
+	fmt.Printf("go-redis (%s) listening on :%s\n", role, *port)
 
 	for {
 		conn, err := l.Accept()
